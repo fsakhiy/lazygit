@@ -8,7 +8,7 @@
 
 - `src/main.rs` contains the CLI argument handling, Git diff collection, prompt construction, API request/response handling, and optional commit execution for `lazycommit`.
 - `src/report_main.rs` contains the CLI argument handling, repository discovery, activity collection, and OpenAI request dispatching for cross-project daily reports via `lazyreport`.
-- `src/gui_main.rs` and `src/gui.rs` implement the native multi-workspace desktop application (`lazycommit-gui`) with diff inspection and the Daily EOD Report view.
+- `src/gui_main.rs` and `src/gui/` implement the native multi-workspace desktop application (`lazycommit-gui`) with diff inspection and the Daily EOD Report view.
 - `src/report.rs` provides git repository discovery, commit log collection, and prompt formatting across repositories.
 - `src/lib.rs` provides shared OpenAI chat completions client logic, diff truncation, and report generation routines.
 - `Cargo.toml` defines the package and its dependencies; `Cargo.lock` pins dependency versions for builds.
