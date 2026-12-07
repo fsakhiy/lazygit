@@ -1068,6 +1068,201 @@ impl LazyCommitApp {
     }
 }
 
+struct UiPalette {
+    panel_bg: egui::Color32,
+    card_bg: egui::Color32,
+    card_border: egui::Color32,
+    strip_bg: egui::Color32,
+    strip_border: egui::Color32,
+    modal_card_bg: egui::Color32,
+    modal_card_border: egui::Color32,
+
+    title_text: egui::Color32,
+    heading_text: egui::Color32,
+    muted_text: egui::Color32,
+    status_text: egui::Color32,
+    link_text: egui::Color32,
+
+    badge_bg: egui::Color32,
+    badge_text: egui::Color32,
+
+    secondary_btn_bg: egui::Color32,
+    secondary_btn_text: egui::Color32,
+    secondary_btn_border: egui::Color32,
+
+    tab_selected_bg: egui::Color32,
+    tab_selected_border: egui::Color32,
+    tab_selected_text: egui::Color32,
+    tab_selected_count_bg: egui::Color32,
+    tab_selected_count_text: egui::Color32,
+
+    tab_idle_bg: egui::Color32,
+    tab_idle_border: egui::Color32,
+    tab_idle_text: egui::Color32,
+    tab_idle_count_bg: egui::Color32,
+    tab_idle_count_text: egui::Color32,
+
+    primary_btn_bg: egui::Color32,
+    primary_btn_text: egui::Color32,
+
+    char_count_empty: egui::Color32,
+    char_count_ok: egui::Color32,
+    char_count_warn: egui::Color32,
+
+    commit_btn_bg: egui::Color32,
+    commit_btn_text: egui::Color32,
+    commit_btn_disabled_bg: egui::Color32,
+    commit_btn_disabled_text: egui::Color32,
+
+    push_btn_bg: egui::Color32,
+    push_btn_text: egui::Color32,
+
+    stage_gen_btn_bg: egui::Color32,
+    stage_gen_btn_text: egui::Color32,
+
+    gen_btn_bg: egui::Color32,
+    gen_btn_text: egui::Color32,
+    gen_btn_disabled_bg: egui::Color32,
+    gen_btn_disabled_text: egui::Color32,
+
+    copy_btn_bg: egui::Color32,
+    copy_btn_text: egui::Color32,
+    copy_btn_copied_bg: egui::Color32,
+    copy_btn_copied_text: egui::Color32,
+}
+
+impl UiPalette {
+    fn dark() -> Self {
+        Self {
+            panel_bg: egui::Color32::from_rgb(17, 19, 24),
+            card_bg: egui::Color32::from_rgb(22, 25, 33),
+            card_border: egui::Color32::from_rgb(38, 44, 58),
+            strip_bg: egui::Color32::from_rgb(20, 23, 30),
+            strip_border: egui::Color32::from_rgb(34, 39, 52),
+            modal_card_bg: egui::Color32::from_rgb(25, 29, 38),
+            modal_card_border: egui::Color32::from_rgb(42, 48, 64),
+
+            title_text: egui::Color32::from_rgb(240, 243, 248),
+            heading_text: egui::Color32::from_rgb(230, 235, 248),
+            muted_text: egui::Color32::from_rgb(145, 155, 175),
+            status_text: egui::Color32::from_rgb(170, 180, 200),
+            link_text: egui::Color32::from_rgb(130, 180, 230),
+
+            badge_bg: egui::Color32::from_rgb(34, 40, 53),
+            badge_text: egui::Color32::from_rgb(140, 150, 170),
+
+            secondary_btn_bg: egui::Color32::from_rgb(32, 54, 88),
+            secondary_btn_text: egui::Color32::from_rgb(210, 225, 255),
+            secondary_btn_border: egui::Color32::from_rgb(48, 76, 120),
+
+            tab_selected_bg: egui::Color32::from_rgb(38, 46, 62),
+            tab_selected_border: egui::Color32::from_rgb(65, 82, 115),
+            tab_selected_text: egui::Color32::from_rgb(240, 245, 255),
+            tab_selected_count_bg: egui::Color32::from_rgb(52, 65, 92),
+            tab_selected_count_text: egui::Color32::from_rgb(175, 190, 215),
+
+            tab_idle_bg: egui::Color32::from_rgb(26, 30, 39),
+            tab_idle_border: egui::Color32::from_rgb(36, 42, 54),
+            tab_idle_text: egui::Color32::from_rgb(160, 170, 188),
+            tab_idle_count_bg: egui::Color32::from_rgb(36, 42, 56),
+            tab_idle_count_text: egui::Color32::from_rgb(175, 190, 215),
+
+            primary_btn_bg: egui::Color32::from_rgb(45, 95, 160),
+            primary_btn_text: egui::Color32::WHITE,
+
+            char_count_empty: egui::Color32::from_rgb(120, 130, 145),
+            char_count_ok: egui::Color32::from_rgb(110, 190, 140),
+            char_count_warn: egui::Color32::from_rgb(240, 170, 70),
+
+            commit_btn_bg: egui::Color32::from_rgb(35, 120, 75),
+            commit_btn_text: egui::Color32::WHITE,
+            commit_btn_disabled_bg: egui::Color32::from_rgb(35, 120, 75),
+            commit_btn_disabled_text: egui::Color32::WHITE,
+
+            push_btn_bg: egui::Color32::from_rgb(32, 85, 170),
+            push_btn_text: egui::Color32::WHITE,
+
+            stage_gen_btn_bg: egui::Color32::from_rgb(35, 75, 125),
+            stage_gen_btn_text: egui::Color32::from_rgb(215, 235, 255),
+
+            gen_btn_bg: egui::Color32::from_rgb(65, 45, 115),
+            gen_btn_text: egui::Color32::from_rgb(235, 230, 255),
+            gen_btn_disabled_bg: egui::Color32::from_rgb(65, 45, 115),
+            gen_btn_disabled_text: egui::Color32::from_rgb(235, 230, 255),
+
+            copy_btn_bg: egui::Color32::from_rgb(38, 46, 62),
+            copy_btn_text: egui::Color32::from_rgb(220, 230, 250),
+            copy_btn_copied_bg: egui::Color32::from_rgb(25, 60, 40),
+            copy_btn_copied_text: egui::Color32::from_rgb(130, 230, 160),
+        }
+    }
+
+    fn light() -> Self {
+        Self {
+            panel_bg: egui::Color32::from_rgb(246, 248, 252),
+            card_bg: egui::Color32::from_rgb(240, 243, 248),
+            card_border: egui::Color32::from_rgb(215, 222, 234),
+            strip_bg: egui::Color32::from_rgb(236, 240, 247),
+            strip_border: egui::Color32::from_rgb(212, 220, 232),
+            modal_card_bg: egui::Color32::from_rgb(240, 243, 248),
+            modal_card_border: egui::Color32::from_rgb(215, 222, 234),
+
+            title_text: egui::Color32::from_rgb(24, 30, 44),
+            heading_text: egui::Color32::from_rgb(28, 35, 50),
+            muted_text: egui::Color32::from_rgb(95, 105, 125),
+            status_text: egui::Color32::from_rgb(75, 85, 105),
+            link_text: egui::Color32::from_rgb(25, 95, 175),
+
+            badge_bg: egui::Color32::from_rgb(224, 230, 240),
+            badge_text: egui::Color32::from_rgb(85, 95, 115),
+
+            secondary_btn_bg: egui::Color32::from_rgb(222, 234, 252),
+            secondary_btn_text: egui::Color32::from_rgb(24, 78, 165),
+            secondary_btn_border: egui::Color32::from_rgb(185, 208, 242),
+
+            tab_selected_bg: egui::Color32::from_rgb(255, 255, 255),
+            tab_selected_border: egui::Color32::from_rgb(135, 170, 225),
+            tab_selected_text: egui::Color32::from_rgb(20, 28, 42),
+            tab_selected_count_bg: egui::Color32::from_rgb(220, 234, 252),
+            tab_selected_count_text: egui::Color32::from_rgb(25, 85, 175),
+
+            tab_idle_bg: egui::Color32::from_rgb(228, 233, 242),
+            tab_idle_border: egui::Color32::from_rgb(205, 213, 226),
+            tab_idle_text: egui::Color32::from_rgb(80, 90, 110),
+            tab_idle_count_bg: egui::Color32::from_rgb(212, 220, 234),
+            tab_idle_count_text: egui::Color32::from_rgb(75, 88, 110),
+
+            primary_btn_bg: egui::Color32::from_rgb(30, 105, 210),
+            primary_btn_text: egui::Color32::WHITE,
+
+            char_count_empty: egui::Color32::from_rgb(110, 120, 138),
+            char_count_ok: egui::Color32::from_rgb(25, 135, 65),
+            char_count_warn: egui::Color32::from_rgb(195, 110, 15),
+
+            commit_btn_bg: egui::Color32::from_rgb(32, 142, 78),
+            commit_btn_text: egui::Color32::WHITE,
+            commit_btn_disabled_bg: egui::Color32::from_rgb(224, 234, 228),
+            commit_btn_disabled_text: egui::Color32::from_rgb(125, 145, 133),
+
+            push_btn_bg: egui::Color32::from_rgb(30, 105, 210),
+            push_btn_text: egui::Color32::WHITE,
+
+            stage_gen_btn_bg: egui::Color32::from_rgb(30, 105, 200),
+            stage_gen_btn_text: egui::Color32::WHITE,
+
+            gen_btn_bg: egui::Color32::from_rgb(95, 65, 185),
+            gen_btn_text: egui::Color32::WHITE,
+            gen_btn_disabled_bg: egui::Color32::from_rgb(230, 228, 240),
+            gen_btn_disabled_text: egui::Color32::from_rgb(135, 130, 160),
+
+            copy_btn_bg: egui::Color32::from_rgb(232, 236, 244),
+            copy_btn_text: egui::Color32::from_rgb(35, 45, 65),
+            copy_btn_copied_bg: egui::Color32::from_rgb(220, 245, 225),
+            copy_btn_copied_text: egui::Color32::from_rgb(25, 125, 55),
+        }
+    }
+}
+
 impl eframe::App for LazyCommitApp {
     fn ui(&mut self, root_ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         let ctx = root_ui.ctx().clone();
@@ -1080,15 +1275,29 @@ impl eframe::App for LazyCommitApp {
             v.window_fill = egui::Color32::from_rgb(255, 255, 255);
             v.faint_bg_color = egui::Color32::from_rgb(238, 241, 247);
             v.extreme_bg_color = egui::Color32::from_rgb(255, 255, 255);
+
             v.widgets.noninteractive.bg_fill = egui::Color32::from_rgb(240, 243, 248);
             v.widgets.noninteractive.bg_stroke =
                 egui::Stroke::new(1.0, egui::Color32::from_rgb(215, 222, 234));
+            v.widgets.noninteractive.corner_radius = egui::CornerRadius::same(6);
+
             v.widgets.inactive.bg_fill = egui::Color32::from_rgb(232, 236, 244);
             v.widgets.inactive.bg_stroke =
                 egui::Stroke::new(1.0, egui::Color32::from_rgb(205, 212, 225));
+            v.widgets.inactive.corner_radius = egui::CornerRadius::same(6);
+
             v.widgets.hovered.bg_fill = egui::Color32::from_rgb(218, 225, 238);
+            v.widgets.hovered.bg_stroke =
+                egui::Stroke::new(1.0, egui::Color32::from_rgb(175, 190, 215));
+            v.widgets.hovered.corner_radius = egui::CornerRadius::same(6);
+
             v.widgets.active.bg_fill = egui::Color32::from_rgb(205, 215, 232);
+            v.widgets.active.corner_radius = egui::CornerRadius::same(6);
+
             v.selection.bg_fill = egui::Color32::from_rgb(195, 220, 255);
+            v.selection.stroke = egui::Stroke::new(1.0, egui::Color32::from_rgb(90, 145, 220));
+            v.window_corner_radius = egui::CornerRadius::same(10);
+            v.window_stroke = egui::Stroke::new(1.0, egui::Color32::from_rgb(205, 214, 228));
             v
         } else {
             let mut v = egui::Visuals::dark();
@@ -1121,8 +1330,20 @@ impl eframe::App for LazyCommitApp {
             v.window_stroke = egui::Stroke::new(1.0, egui::Color32::from_rgb(48, 56, 73));
             v
         };
-        ctx.set_visuals(visuals);
+        let egui_theme = if self.light_mode {
+            egui::Theme::Light
+        } else {
+            egui::Theme::Dark
+        };
+        ctx.set_theme(egui_theme);
+        ctx.set_visuals_of(egui_theme, visuals.clone());
+        root_ui.style_mut().visuals = visuals;
 
+        let palette = if self.light_mode {
+            UiPalette::light()
+        } else {
+            UiPalette::dark()
+        };
         let theme = if self.light_mode {
             diff_view::DiffTheme::light()
         } else {
@@ -1144,28 +1365,28 @@ impl eframe::App for LazyCommitApp {
 
                 // --- TOP NAVBAR ---
                 egui::Frame::new()
-                    .fill(egui::Color32::from_rgb(22, 25, 33))
+                    .fill(palette.card_bg)
                     .inner_margin(egui::Margin::symmetric(14, 10))
                     .corner_radius(egui::CornerRadius::same(8))
-                    .stroke(egui::Stroke::new(1.0, egui::Color32::from_rgb(38, 44, 58)))
+                    .stroke(egui::Stroke::new(1.0, palette.card_border))
                     .show(ui, |ui| {
                         ui.horizontal(|ui| {
                             ui.label(
                                 egui::RichText::new("⚡ lazycommit")
                                     .size(16.0)
                                     .strong()
-                                    .color(egui::Color32::from_rgb(240, 243, 248)),
+                                    .color(palette.title_text),
                             );
 
                             egui::Frame::new()
-                                .fill(egui::Color32::from_rgb(34, 40, 53))
+                                .fill(palette.badge_bg)
                                 .inner_margin(egui::Margin::symmetric(6, 2))
                                 .corner_radius(egui::CornerRadius::same(4))
                                 .show(ui, |ui| {
                                     ui.label(
                                         egui::RichText::new(concat!("v", env!("CARGO_PKG_VERSION")))
                                             .size(10.0)
-                                            .color(egui::Color32::from_rgb(140, 150, 170)),
+                                            .color(palette.badge_text),
                                     );
                                 });
 
@@ -1184,9 +1405,10 @@ impl eframe::App for LazyCommitApp {
                             let report_btn = egui::Button::new(
                                 egui::RichText::new("📋 Daily EOD Report")
                                     .strong()
-                                    .color(egui::Color32::from_rgb(210, 225, 255)),
+                                    .color(palette.secondary_btn_text),
                             )
-                            .fill(egui::Color32::from_rgb(32, 54, 88));
+                            .fill(palette.secondary_btn_bg)
+                            .stroke(egui::Stroke::new(1.0, palette.secondary_btn_border));
 
                             if ui
                                 .add(report_btn)
@@ -1220,10 +1442,10 @@ impl eframe::App for LazyCommitApp {
                 // --- WORKSPACE TABS STRIP ---
                 if !self.tabs.is_empty() {
                     egui::Frame::new()
-                        .fill(egui::Color32::from_rgb(20, 23, 30))
+                        .fill(palette.strip_bg)
                         .inner_margin(egui::Margin::symmetric(8, 6))
                         .corner_radius(egui::CornerRadius::same(6))
-                        .stroke(egui::Stroke::new(1.0, egui::Color32::from_rgb(34, 39, 52)))
+                        .stroke(egui::Stroke::new(1.0, palette.strip_border))
                         .show(ui, |ui| {
                             egui::ScrollArea::horizontal()
                                 .id_salt("workspace-tabs")
@@ -1245,14 +1467,14 @@ impl eframe::App for LazyCommitApp {
                                                 .unwrap_or(0);
 
                                             let tab_bg = if is_selected {
-                                                egui::Color32::from_rgb(38, 46, 62)
+                                                palette.tab_selected_bg
                                             } else {
-                                                egui::Color32::from_rgb(26, 30, 39)
+                                                palette.tab_idle_bg
                                             };
                                             let tab_stroke = if is_selected {
-                                                egui::Stroke::new(1.0, egui::Color32::from_rgb(65, 82, 115))
+                                                egui::Stroke::new(1.0, palette.tab_selected_border)
                                             } else {
-                                                egui::Stroke::new(1.0, egui::Color32::from_rgb(36, 42, 54))
+                                                egui::Stroke::new(1.0, palette.tab_idle_border)
                                             };
 
                                             egui::Frame::new()
@@ -1263,9 +1485,9 @@ impl eframe::App for LazyCommitApp {
                                                 .show(ui, |ui| {
                                                     ui.horizontal(|ui| {
                                                         let label_color = if is_selected {
-                                                            egui::Color32::from_rgb(240, 245, 255)
+                                                            palette.tab_selected_text
                                                         } else {
-                                                            egui::Color32::from_rgb(160, 170, 188)
+                                                            palette.tab_idle_text
                                                         };
 
                                                         let tab_click = ui
@@ -1283,9 +1505,9 @@ impl eframe::App for LazyCommitApp {
                                                         if total_count > 0 {
                                                             egui::Frame::new()
                                                                 .fill(if is_selected {
-                                                                    egui::Color32::from_rgb(52, 65, 92)
+                                                                    palette.tab_selected_count_bg
                                                                 } else {
-                                                                    egui::Color32::from_rgb(36, 42, 56)
+                                                                    palette.tab_idle_count_bg
                                                                 })
                                                                 .inner_margin(egui::Margin::symmetric(5, 1))
                                                                 .corner_radius(egui::CornerRadius::same(8))
@@ -1293,7 +1515,11 @@ impl eframe::App for LazyCommitApp {
                                                                     ui.label(
                                                                         egui::RichText::new(total_count.to_string())
                                                                             .size(10.0)
-                                                                            .color(egui::Color32::from_rgb(175, 190, 215)),
+                                                                            .color(if is_selected {
+                                                                                palette.tab_selected_count_text
+                                                                            } else {
+                                                                                palette.tab_idle_count_text
+                                                                            }),
                                                                     );
                                                                 });
                                                         }
@@ -1336,8 +1562,8 @@ impl eframe::App for LazyCommitApp {
                     ui.vertical_centered(|ui| {
                         ui.add_space(70.0);
                         egui::Frame::new()
-                            .fill(egui::Color32::from_rgb(23, 26, 34))
-                            .stroke(egui::Stroke::new(1.0, egui::Color32::from_rgb(38, 44, 58)))
+                            .fill(palette.card_bg)
+                            .stroke(egui::Stroke::new(1.0, palette.card_border))
                             .corner_radius(egui::CornerRadius::same(12))
                             .inner_margin(egui::Margin::symmetric(36, 28))
                             .show(ui, |ui| {
@@ -1346,7 +1572,7 @@ impl eframe::App for LazyCommitApp {
                                 ui.heading(
                                     egui::RichText::new("No Git Workspace Open")
                                         .size(18.0)
-                                        .color(egui::Color32::from_rgb(240, 245, 255)),
+                                        .color(palette.title_text),
                                 );
                                 ui.add_space(4.0);
                                 ui.label(
@@ -1354,7 +1580,7 @@ impl eframe::App for LazyCommitApp {
                                         "Open any Git repository to stage files, inspect diffs, and generate Conventional Commits with AI,\n\
                                          or use the Daily Report tool to summarize completed work across multiple projects.",
                                     )
-                                    .color(egui::Color32::from_rgb(145, 155, 175)),
+                                    .color(palette.muted_text),
                                 );
                                 ui.add_space(16.0);
 
@@ -1362,9 +1588,9 @@ impl eframe::App for LazyCommitApp {
                                     let open_btn = egui::Button::new(
                                         egui::RichText::new("＋ Open Repository")
                                             .strong()
-                                            .color(egui::Color32::WHITE),
+                                            .color(palette.primary_btn_text),
                                     )
-                                    .fill(egui::Color32::from_rgb(45, 88, 150));
+                                    .fill(palette.primary_btn_bg);
 
                                     if ui.add(open_btn).clicked()
                                         && let Some(path) = rfd::FileDialog::new().pick_folder()
@@ -1375,9 +1601,10 @@ impl eframe::App for LazyCommitApp {
                                     let rep_btn = egui::Button::new(
                                         egui::RichText::new("📋 Daily EOD Report")
                                             .strong()
-                                            .color(egui::Color32::from_rgb(210, 225, 255)),
+                                            .color(palette.secondary_btn_text),
                                     )
-                                    .fill(egui::Color32::from_rgb(34, 46, 68));
+                                    .fill(palette.secondary_btn_bg)
+                                    .stroke(egui::Stroke::new(1.0, palette.secondary_btn_border));
 
                                     if ui.add(rep_btn).clicked() {
                                         self.show_report = true;
@@ -2089,8 +2316,8 @@ impl eframe::App for LazyCommitApp {
 
                 // --- COMMIT MESSAGE PANEL ---
                 egui::Frame::new()
-                    .fill(egui::Color32::from_rgb(22, 25, 33))
-                    .stroke(egui::Stroke::new(1.0, egui::Color32::from_rgb(38, 44, 58)))
+                    .fill(palette.card_bg)
+                    .stroke(egui::Stroke::new(1.0, palette.card_border))
                     .corner_radius(egui::CornerRadius::same(8))
                     .inner_margin(egui::Margin::symmetric(14, 10))
                     .show(ui, |ui| {
@@ -2098,16 +2325,16 @@ impl eframe::App for LazyCommitApp {
                             ui.label(
                                 egui::RichText::new("Commit Message")
                                     .strong()
-                                    .color(egui::Color32::from_rgb(230, 235, 248)),
+                                    .color(palette.heading_text),
                             );
 
                             let first_line_len = message.lines().next().map(|l| l.chars().count()).unwrap_or(0);
                             let count_color = if first_line_len == 0 {
-                                egui::Color32::from_rgb(120, 130, 145)
+                                palette.char_count_empty
                             } else if first_line_len <= 72 {
-                                egui::Color32::from_rgb(110, 190, 140)
+                                palette.char_count_ok
                             } else {
-                                egui::Color32::from_rgb(240, 170, 70)
+                                palette.char_count_warn
                             };
 
                             ui.label(
@@ -2122,9 +2349,17 @@ impl eframe::App for LazyCommitApp {
                                 let commit_btn = egui::Button::new(
                                     egui::RichText::new("✓ Commit Staged")
                                         .strong()
-                                        .color(egui::Color32::WHITE),
+                                        .color(if can_commit {
+                                            palette.commit_btn_text
+                                        } else {
+                                            palette.commit_btn_disabled_text
+                                        }),
                                 )
-                                .fill(egui::Color32::from_rgb(35, 120, 75));
+                                .fill(if can_commit {
+                                    palette.commit_btn_bg
+                                } else {
+                                    palette.commit_btn_disabled_bg
+                                });
 
                                 let mut commit_resp = ui.add_enabled(can_commit, commit_btn);
                                 if !has_staged {
@@ -2138,9 +2373,9 @@ impl eframe::App for LazyCommitApp {
                                     let push_btn = egui::Button::new(
                                         egui::RichText::new(format!("🚀 Push ({ahead_count})"))
                                             .strong()
-                                            .color(egui::Color32::WHITE),
+                                            .color(palette.push_btn_text),
                                     )
-                                    .fill(egui::Color32::from_rgb(32, 85, 170));
+                                    .fill(palette.push_btn_bg);
 
                                     if ui
                                         .add_enabled(!busy, push_btn)
@@ -2155,9 +2390,9 @@ impl eframe::App for LazyCommitApp {
                                     let stage_all_gen_btn = egui::Button::new(
                                         egui::RichText::new("⚡ Stage All & Generate")
                                             .strong()
-                                            .color(egui::Color32::from_rgb(215, 235, 255)),
+                                            .color(palette.stage_gen_btn_text),
                                     )
-                                    .fill(egui::Color32::from_rgb(35, 75, 125));
+                                    .fill(palette.stage_gen_btn_bg);
 
                                     if ui
                                         .add_enabled(!busy, stage_all_gen_btn)
@@ -2172,9 +2407,17 @@ impl eframe::App for LazyCommitApp {
                                 let generate_btn = egui::Button::new(
                                     egui::RichText::new("✦ Generate from Staged")
                                         .strong()
-                                        .color(egui::Color32::from_rgb(235, 230, 255)),
+                                        .color(if can_generate {
+                                            palette.gen_btn_text
+                                        } else {
+                                            palette.gen_btn_disabled_text
+                                        }),
                                 )
-                                .fill(egui::Color32::from_rgb(65, 45, 115));
+                                .fill(if can_generate {
+                                    palette.gen_btn_bg
+                                } else {
+                                    palette.gen_btn_disabled_bg
+                                });
 
                                 let mut gen_resp = ui.add_enabled(can_generate, generate_btn);
                                 if !has_staged {
@@ -2201,7 +2444,7 @@ impl eframe::App for LazyCommitApp {
                 // --- FOOTER / STATUS BAR ---
                 ui.add_space(4.0);
                 egui::Frame::new()
-                    .fill(egui::Color32::from_rgb(17, 19, 24))
+                    .fill(palette.panel_bg)
                     .inner_margin(egui::Margin::symmetric(8, 4))
                     .show(ui, |ui| {
                         ui.horizontal(|ui| {
@@ -2216,7 +2459,7 @@ impl eframe::App for LazyCommitApp {
                             ui.label(
                                 egui::RichText::new(&status)
                                     .size(11.0)
-                                    .color(egui::Color32::from_rgb(170, 180, 200)),
+                                    .color(palette.status_text),
                             );
 
                             if busy {
@@ -2280,14 +2523,14 @@ impl eframe::App for LazyCommitApp {
                                 "Synthesize committed work across your repositories into a concise, technical end-of-day summary.",
                             )
                             .size(12.0)
-                            .color(egui::Color32::from_rgb(150, 160, 180)),
+                            .color(palette.muted_text),
                         );
 
                         ui.add_space(8.0);
 
                         egui::Frame::new()
-                            .fill(egui::Color32::from_rgb(25, 29, 38))
-                            .stroke(egui::Stroke::new(1.0, egui::Color32::from_rgb(42, 48, 64)))
+                            .fill(palette.modal_card_bg)
+                            .stroke(egui::Stroke::new(1.0, palette.modal_card_border))
                             .corner_radius(egui::CornerRadius::same(8))
                             .inner_margin(egui::Margin::symmetric(14, 10))
                             .show(ui, |ui| {
@@ -2312,7 +2555,7 @@ impl eframe::App for LazyCommitApp {
                                                 .unwrap_or("folder");
                                             ui.label(
                                                 egui::RichText::new(name)
-                                                    .color(egui::Color32::from_rgb(130, 180, 230))
+                                                    .color(palette.link_text)
                                                     .strong(),
                                             )
                                             .on_hover_text(folder.display().to_string());
@@ -2364,9 +2607,9 @@ impl eframe::App for LazyCommitApp {
                             let gen_btn = egui::Button::new(
                                 egui::RichText::new("✦ Generate AI Report")
                                     .strong()
-                                    .color(egui::Color32::WHITE),
+                                    .color(palette.primary_btn_text),
                             )
-                            .fill(egui::Color32::from_rgb(45, 95, 160));
+                            .fill(palette.primary_btn_bg);
 
                             if ui.add_enabled(!self.report_busy, gen_btn).clicked() {
                                 generate_report_clicked = true;
@@ -2391,15 +2634,15 @@ impl eframe::App for LazyCommitApp {
                                     egui::RichText::new(copy_btn_text)
                                         .strong()
                                         .color(if self.report_copied {
-                                            egui::Color32::from_rgb(130, 230, 160)
+                                            palette.copy_btn_copied_text
                                         } else {
-                                            egui::Color32::from_rgb(220, 230, 250)
+                                            palette.copy_btn_text
                                         }),
                                 )
                                 .fill(if self.report_copied {
-                                    egui::Color32::from_rgb(25, 60, 40)
+                                    palette.copy_btn_copied_bg
                                 } else {
-                                    egui::Color32::from_rgb(38, 46, 62)
+                                    palette.copy_btn_bg
                                 });
 
                                 if ui.add_enabled(has_content, copy_btn).clicked() {
@@ -2445,7 +2688,7 @@ impl eframe::App for LazyCommitApp {
                             ui.label(
                                 egui::RichText::new(&self.report_status)
                                     .size(11.0)
-                                    .color(egui::Color32::from_rgb(170, 180, 200)),
+                                    .color(palette.status_text),
                             );
                             if self.report_busy {
                                 ui.spinner();
